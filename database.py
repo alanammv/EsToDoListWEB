@@ -169,3 +169,56 @@ def apagar_tarefa(idtarefa):
     finally:
         cursor.close()
         conexao.close()
+
+
+# ---------------------------
+# BUSCAR TAREFA 
+def buscar_tarefa(idtarefa):
+
+    conexao, cursor = conectar()
+    if conexao is None:
+        return None
+    try:
+        sql = """
+            SELECT idTarefa AS idtarefa, dataPrazo AS data_prazo,
+                  nomeTarefa AS nome_tarefa, status, descricao,
+                  categoria, prioridade
+            FROM tarefa WHERE idTarefa = %s
+            """
+        cursor.execute(sql, (idtarefa,))
+        return cursor.fetchone() # Um dicionário, ou None se não existir
+    except Error as erro:
+        print(f"ERRO! Falha ao buscar a tarefa: {erro}")
+        return None
+    finally:
+        cursor.close()
+        conexao.close()
+
+# ------------------------
+# REABRIR TAREFA
+# Altera o status de uma tarefa concluída para pendente, permitindo
+# que ela seja realizada novamente.
+def reabrir_tarefa(idtarefa):
+    conexao, cursor = conectar()
+
+    if conexao is None:
+        return False
+
+    try:
+        # Comando SQL para atualizar o status da tarefa
+        # O WHERE idenfiica qual tarefa será modificada pelo seu ID
+        sql = "UPDATE tarefa SET status = 'Pendente' WHERE idTarefa = %s"
+
+        # Executa o comando SQL utilizando o ID recebido pela função
+        cursor.execute(sql,(idtarefa,))
+        
+        conexao.commit() # Confirma a alteração nos dados
+
+        return True
+
+    except Error as erro:
+        print(f"ERRO! Falha ao reabrir a tarefa: {erro}")
+        return False # Retorna Falso em caso de erro
+    finally:
+        cursor.close()
+        conexao.close()

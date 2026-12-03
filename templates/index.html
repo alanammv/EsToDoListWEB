@@ -3,7 +3,10 @@
 
 {% block content %}
 <main class="max-w-5xl mx-auto px-4 py-6">
-    <h2 class="text-2xl font-bold mb-4">Minhas tarefas</h2>
+    <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2x1 font-bold">Minhas tarefas</h2>
+        <a href="/adicionar" class="px-4 py-3 rounded-lg bg-yellow-500 text-white font-semibold hover:bg-yellow-700">Nova tarefa</a>
+    </div>
     <ul class="space-y-3">
         {% for tarefa in tarefas %}
         <li class="bg-white rounded-x1 outline-none shadow p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -57,7 +60,48 @@
 
                 </div>
             </div>
-            {# botões aqui #}
+            <div class="flex gap-2">
+
+                {# ---------REABRIR----------- #}
+        
+
+                {# ----------------------- #}
+
+
+                {% if tarefa.status != "Concluída" %}
+                    <form action="/concluir/{{ tarefa.idtarefa }}" method="post" class="flex-1 sm:flex-none">
+                        <button type="submit"
+                        class="w-full px-4 py-3 rounded-lg bg-green-100 text-green-700">
+                        Concluir
+                        </button>
+                    </form>
+                {% endif %}
+
+                {# REABRIR TAREFA - BOTÃO #}
+                {% if tarefa.status == "Concluída" %}
+
+                    <form action="/reabrir/{{ tarefa.idtarefa }}" method="post"
+                    class="flex-1 sm:flex-none">
+                        <button type="submit"
+                        class="w-full px-4 py-3 rounded-lg bg-indigo-100 text-indigo-700 hover:bg-indigo-200">
+                        Reabrir
+                        </button>
+                    </form>
+
+                {% endif %}
+
+                {# -------------------------- #}
+
+                <a href="/editar/{{ tarefa.idtarefa }}" class="flex-1 sm:flex-none px-4 py-3 rounded-lg text-center bg-amber-100 text-amber-800">
+                    Editar
+                </a>
+
+                <a href="/excluir/{{ tarefa.idtarefa }}"
+                    class="flex-1 sm:flex-none px-4 py-3 rounded-lg text-center
+                    bg-red-100 text-red-700">
+                    Excluir
+                </a>
+            </div>
         </li>
         {% else %}
         <li class="bg-white rounded-x1 shadow p-6 text-center text-slate-500">Não há tarefas por aqui. Que tal adicionar a primeira?</li>
