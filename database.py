@@ -1,15 +1,17 @@
-import mysql.connector
-from mysql.connector import Error
+import os # lê a variável de ambiente com o endereço do banco
+import psycopg # psycopg é a biblioteca nova
+from psycopg import Error # error é o tipo de erro que o banco levanta
+from psycopg.rows import dict_row # dict_row faz cada linha chegar como dicionário
 
 def conectar():
     try:
-        conexao = mysql.connector.connect(
-        host="localhost",     # Endereço
-        user="root",          # Usuário
-        password="senai",     # Senha
-        database="estodolist" # Database criado
+        conexao = psycopg.connect(
+            os.environ["DATABASE_URL"], # o database_url vem de fora do código
+            row_factory=dict_row,
+            prepare_threshold=None,
+            connect_timeout=10,
         )
-        cursor =  conexao.cursor(dictionary=True) # Devolve no formato Dict
+        cursor = conexao.cursor()
         # Retorna duas informações: Conexão e cursor
         return conexao, cursor
     

@@ -1,0 +1,3 @@
+Flask # site
+psycopg[binary] # é a biblioteca que conversa com o PostgreSQL 
+python-dotenv # lê o arquivo .env no computador.
