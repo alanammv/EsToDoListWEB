@@ -110,7 +110,8 @@
     </ul>
 
     <p class="mt-4 text-sm text-slate-500">
-        {{ tarefas | selectattr}}
+        {{ tarefas | selectattr("status", "in", ["Pendente"]) | list | length}}
+        tarefas pendentes
     </p>
     {# contador aqui #}
 </main>
